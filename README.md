@@ -1,6 +1,6 @@
 # worker-bundler `@types/*` reproduction
 
-A runnable reproduction for [cloudflare/agents#ISSUE](https://github.com/cloudflare/agents/issues/ISSUE):
+A runnable reproduction for [cloudflare/agents#2008](https://github.com/cloudflare/agents/issues/2008):
 `@cloudflare/worker-bundler@0.2.2` installs DefinitelyTyped packages one
 directory too deep, reports success, and TypeScript then resolves nothing.
 
@@ -78,9 +78,13 @@ So the root is never stripped and every file is written one level too deep.
 `stripArchiveRoots` in [`src/worker.ts`](src/worker.ts) re-lays-out an
 **already-installed** tree. It is not the proposed fix, and it is not something
 you should copy into your own code beyond a stopgap — the fix belongs in the
-extractor, which is what [cloudflare/agents#PR](https://github.com/cloudflare/agents/pull/PR)
-does. This function exists only so both halves can run against the published
-`0.2.2` and be compared in one process.
+extractor. This function exists only so both halves can run against the
+published `0.2.2` and be compared in one process.
+
+A patch that fixes extraction properly, with regression tests, is on
+[`apostolos-geyer/agents@fix/worker-bundler-tarball-root`](https://github.com/apostolos-geyer/agents/tree/fix/worker-bundler-tarball-root).
+It is not open as a pull request because `cloudflare/agents` currently limits
+opening pull requests to repository collaborators.
 
 ## Layout
 
